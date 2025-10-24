@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Gaming Keyboards</title>
+<style>
+/* ---------- BODY & BACKGROUND ---------- */
+body {
+    margin:0; padding:0;
+    font-family: Arial,sans-serif;
+    background:#000;
+    color:#f1f1f1;
+    overflow-x:hidden;
+    background-image: radial-gradient(circle at top left, #0ff 0%, #00f 50%), radial-gradient(circle at bottom right, #f0f 0%, #f00 50%);
+    background-blend-mode: overlay;
+    background-size: cover;
+    position:relative;
+}
+
+/* ---------- HEADER ---------- */
+header{
+    text-align:center;
+    padding:60px 20px;
+    position:relative;
+}
+header h1{
+    font-size:3em;
+    color:#00ffea;
+    margin:0;
+    position:relative;
+    z-index:2;
+}
+header h1::before{
+    content:'';
+    position:absolute;
+    top:-15px; left:-15px; right:-15px; bottom:-15px;
+    border:3px solid #0ff;
+    border-radius:15px;
+    box-shadow: 0 0 20px #0ff, 0 0 40px #0ff inset;
+    z-index:-1;
+}
+header p{
+    font-size:1.3em;
+    margin:10px 0 30px;
+    color:#0ff;
+}
+
+/* ---------- NAV ---------- */
+nav{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    background:#111;
+    padding:12px;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+nav a{
+    color:#f1f1f1;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+nav a:hover{color:#0ff;}
+
+/* ---------- SECTIONS ---------- */
+section{
+    padding:60px 20px;
+    max-width:1200px;
+    margin:0 auto;
+    backdrop-filter: blur(6px);
+}
+h2{
+    color:#0ff;
+    margin-bottom:25px;
+    text-align:center;
+}
+
+/* ---------- PRODUCTS ---------- */
+.products-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+.product-card{
+    background:rgba(20,20,20,0.85);
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    transition:transform 0.3s, box-shadow 0.3s;
+    border:1px solid #0ff;
+}
+.product-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 8px 20px rgba(0,255,234,0.6);
+}
+.product-card img{
+    width:100%;
+    border-radius:12px;
+    max-height:200px;
+    object-fit:contain;
+}
+
+/* ---------- CTA BUTTONS ---------- */
+.cta{
+    display:inline-block;
+    padding:15px 30px;
+    font-weight:bold;
+    font-size:1em;
+    text-decoration:none;
+    color:#fff;
+    border-radius:10px;
+    position:relative;
+    overflow:hidden;
+    cursor:pointer;
+    border:none;
+    background:black;
+    transition:0.3s;
+    margin-top:10px;
+}
+.cta.active{color:#fff;}
+.cta.active::before{
+    content:'';
+    position:absolute;
+    top:0;left:0;width:100%;height:100%;
+    background:linear-gradient(270deg,red,orange,yellow,green,cyan,blue,violet,red);
+    background-size:1400% 1400%;
+    animation:rainbow 5s linear infinite;
+    z-index:-1;
+}
+@keyframes rainbow{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* ---------- FOOTER ---------- */
+footer{
+    background:#111;
+    text-align:center;
+    padding:25px;
+    color:#888;
+    margin-top:40px;
+}
+
+/* ---------- POPUPS ---------- */
+#cartPopup{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:rgba(0,255,234,0.95);
+    color:#121212;
+    padding:15px 20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,255,234,0.4);
+    opacity:0;
+    transition:0.5s;
+    z-index:2000;
+}
+#wishlistCounter{
+    position:fixed;
+    top:20px;
+    left:20px;
+    background:#ff00ff;
+    color:#fff;
+    padding:10px 15px;
+    border-radius:50%;
+    font-weight:bold;
+    font-size:1em;
+    z-index:2000;
+}
+#fireworksCanvas{
+    position:fixed;
+    top:0;left:0;width:100%;height:100%;
+    pointer-events:none;
+    z-index:1000;
+}
+
+/* ---------- REVIEWS ---------- */
+.review-block{
+    background:rgba(20,20,20,0.85);
+    padding:20px;
+    border-radius:15px;
+    margin:20px 0;
+}
+.review-block blockquote{
+    margin:0;
+    font-style:italic;
+    color:#0ff;
+}
+
+/* ---------- WISHLIST ---------- */
+#wishlistSection{
+    background:rgba(10,10,10,0.8);
+    padding:30px;
+    border-radius:20px;
+    margin-top:40px;
+}
+#wishlistSection h2{text-align:center;color:#ff00ff;margin-bottom:20px;}
+#wishlistProducts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+#wishlistProducts .product-card{background:rgba(30,30,30,0.9);border:1px solid #0ff;}
+#wishlistProducts .extra-care{
+    display:block; margin:10px auto;
+    color:#0ff;
+    cursor:pointer; text-decoration:underline;
+}
+#wishlistProducts .confirm-order{
+    display:block;
+    margin:20px auto;
+    padding:12px 20px;
+    border:none; background:#0ff; color:#000;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+    font-family: 'Courier New', Courier, monospace;
+    font-size:1.1em;
+    box-shadow:0 0 10px #0ff, 0 0 20px #0ff inset;
+    text-transform:uppercase;
+}
+#wishlistProducts label{display:block; margin:10px 0;}
+
+/* ---------- SOCIAL ICONS ---------- */
+.social-icons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:30px;
+}
+.social-icons a img{
+    width:40px;
+    transition:0.3s;
+}
+.social-icons a img:hover{
+    transform:scale(1.2);
+}
+
+/* ---------- PAYMENT MODAL ---------- */
+#paymentModal{
+    display:none;
+    position:fixed;
+    top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    background:rgba(20,20,20,0.85);
+    padding:30px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    z-index:3000;
+}
+#paymentModal input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:6px;
+    border:none;
+}
+#paymentModal button{
+    padding:10px 20px;
+    background:#0ff;
+    border:none;
+    color:#000;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:8px;
+    font-family:'Courier New', monospace;
+}
+#deliveryMessage{
+    text-align:center;
+    margin-top:20px;
+    font-weight:bold;
+    color:#0ff;
+}
+#paymentClose{
+    position:absolute; top:10px; right:15px;
+    cursor:pointer;
+    font-size:20px; font-weight:bold;
+    color:#0ff;
+}
+</style>
+</head>
+<body>
+
+<div id="wishlistCounter">0</div>
+<header>
+<h1>Level Up Your Gaming!</h1>
+<p>Ultimate Gaming Keyboards for Every Gamer</p>
+<button class="cta" onclick="buyClick(event)">Shop Now</button>
+</header>
+
+<nav>
+<a href="#products">Products</a>
+<a href="#features">Features</a>
+<a href="#benefits">Benefits</a>
+<a href="#reviews">Reviews</a>
+<a href="#wishlistSection">Wishlist</a>
+</nav>
+
+<section id="products">
+<h2>Our Gaming Keyboards</h2>
+<div class="products-grid">
+<div class="product-card" data-name="Mechanical RGB Keyboard" data-price="2999">
+<img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcR5tsVCEQ-oPF4zoxaOh-sVTDnnm7D-vJLoFZArqHgn37q02frtGx15PdoVL82-GO9jOdgpit0MpTWTDL7hJBnbm52nEuMvpy2O6Ju7DPFRaTSbg7W16Ygmaog" alt="Keyboard 1">
+<h3>gaming pc</h3>
+<p>₹2,999</p>
+<button class="cta" onclick="buyClick(event)">Buy Now</button>
+<button class="cta" onclick="addToWishlist(this)">Wishlist</button>
+</div>
+<div class="product-card" data-name="Apex Keyboard" data-price="3499">
+<img src="https://images.ctfassets.net/w5r1fvmogo3f/7xPhH5woXNETxogTPHjPfl/30feeabed86dd1d02c455423f2bc7bf7/apex_3_tkl_lavender_pdp_img_buy_primary_off.png?fm=webp&q=90&fit=scale&w=1920" alt="Keyboard 2">
+<h3>Apex Keyboard</h3>
+<p>₹3,499</p>
+<button class="cta" onclick="buyClick(event)">Buy Now</button>
+<button class="cta" onclick="addToWishlist(this)">Wishlist</button>
+</div>
+<div class="product-card" data-name="Pro Gamer Keyboard" data-price="4999">
+<img src="https://au-media.apjonlinecdn.com/catalog/product/cache/b3b166914d87ce343d4dc5ec5117b502/4/P/4P5P0AA-1_T1678929118.png" alt="Keyboard 3">
+<h3>Pro Gamer Keyboard</h3>
+<p>₹4,999</p>
+<button class="cta" onclick="buyClick(event)">Buy Now</button>
+<button class="cta" onclick="addToWishlist(this)">Wishlist</button>
+</div>
+</div>
+</section>
+
+<section id="features">
+<h2>Why Our Keyboards?</h2>
+<ul>
+<li>Lightning-fast response for competitive gaming</li>
+<li>Customizable RGB lighting to match your setup</li>
+<li>Durable switches that last for years</li>
+<li>Anti-ghosting and N-key rollover for precision</li>
+<li>Ergonomic design for long, comfortable gaming sessions</li>
+</ul>
+</section>
+
+<section id="benefits">
+<h2>Level Up Your Game</h2>
+<ul>
+<li>Boost your performance and reaction times</li>
+<li>Comfortable design for marathon gaming sessions</li>
+<li>Enhanced gameplay experience with RGB immersion</li>
+<li>Reliable and durable for long-term gaming</li>
+</ul>
+</section>
+
+<section id="reviews">
+<h2>What Our Gamers Say</h2>
+<div class="review-block">
+<blockquote>"The mechanical keyboard I bought here completely changed my gaming experience!" – Alex G.</blockquote>
+</div>
+<div class="review-block">
+<blockquote>"RGB lighting looks amazing and the keys feel super responsive." – Priya S.</blockquote>
+</div>
+</section>
+
+<section id="wishlistSection">
+<h2>Your Wishlist</h2>
+<div id="wishlistProducts"></div>
+</section>
+
+<div class="social-icons">
+<a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"></a>
+<a href="#"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram"></a>
+<a href="#"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube"></a>
+</div>
+
+<footer>
+&copy; 2025 Ultimate Gaming Keyboards. All rights reserved.
+</footer>
+
+<!-- Payment Modal -->
+<div id="paymentModal">
+<span id="paymentClose" onclick="closePayment()">✖</span>
+<h3>Enter Payment Details</h3>
+<input type="text" id="name" placeholder="Full Name">
+<input type="text" id="card" placeholder="Card Number">
+<input type="text" id="cvv" placeholder="CVV">
+<label><input type="checkbox" id="extraCare"> Extra Care (+₹500)</label>
+<label><input type="checkbox" id="agreeTerms"> I agree to terms and conditions</label>
+<button onclick="confirmPayment()">Pay Now</button>
+<div id="deliveryMessage"></div>
+</div>
+
+<canvas id="fireworksCanvas"></canvas>
+<div id="cartPopup">Added to cart!</div>
+
+<script>
+let wishlistCount=0;
+let wishlistItems=[];
+
+function addToWishlist(btn){
+    let card=btn.closest('.product-card');
+    let name=card.getAttribute('data-name');
+    let price=parseInt(card.getAttribute('data-price'));
+    wishlistItems.push({name,price});
+    wishlistCount++;
+    document.getElementById('wishlistCounter').innerText=wishlistCount;
+    renderWishlist();
+    const popup=document.getElementById('cartPopup');
+    popup.innerText="Added to wishlist!";
+    popup.style.opacity=1;
+    setTimeout(()=>{popup.style.opacity=0;popup.innerText="Added to cart!";},1500);
+}
+
+function renderWishlist(){
+    let container=document.getElementById('wishlistProducts');
+    container.innerHTML="";
+    wishlistItems.forEach((item,index)=>{
+        let div=document.createElement('div');
+        div.className='product-card';
+        div.innerHTML=`<h3>${item.name}</h3><p>₹${item.price}</p>
+        <span class="extra-care" onclick="addExtraCare(${index})">Add Extra Care (+₹500)</span>`;
+        container.appendChild(div);
+    });
+    if(wishlistItems.length>0){
+        let confirmBtn=document.createElement('button');
+        confirmBtn.className='confirm-order';
+        confirmBtn.innerText='Confirm Order';
+        confirmBtn.onclick=showPaymentModal;
+        container.appendChild(confirmBtn);
+    }
+}
+
+function addExtraCare(index){
+    wishlistItems[index].price +=500;
+    renderWishlist();
+}
+
+function showPaymentModal(){
+    document.getElementById('paymentModal').style.display='block';
+}
+function closePayment(){
+    document.getElementById('paymentModal').style.display='none';
+}
+
+function confirmPayment(){
+    let name=document.getElementById('name').value;
+    let card=document.getElementById('card').value;
+    let cvv=document.getElementById('cvv').value;
+    let agree=document.getElementById('agreeTerms').checked;
+    if(!agree){alert("Please agree to terms!"); return;}
+    if(name && card && cvv){
+        let delivery=new Date();
+        delivery.setDate(delivery.getDate()+5);
+        document.getElementById('deliveryMessage').innerHTML=`Thank you ${name}!<br>Your order will arrive on ${delivery.toDateString()}.<br>You will be updated as the product proceeds for delivery.`;
+        wishlistItems=[];
+        renderWishlist();
+    }else{
+        alert("Please enter all payment details!");
+    }
+}
+
+/* Fireworks & Buy button */
+window.onload=function(){
+const canvas=document.getElementById('fireworksCanvas');
+const ctx=canvas.getContext('2d');
+canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+let fireworks=[];
+class Firework{constructor(x,y){this.x=x;this.y=y;this.particles=[];for(let i=0;i<80;i++){this.particles.push({x:this.x,y:this.y,vx:Math.random()*8-4,vy:Math.random()*-8,alpha:1,color:`hsl(${Math.random()*360},100%,50%)`});}}update(){this.particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.15;p.alpha-=0.02;});this.particles=this.particles.filter(p=>p.alpha>0);}draw(){this.particles.forEach(p=>{ctx.fillStyle=p.color;ctx.globalAlpha=p.alpha;ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;}done(){return this.particles.length===0;}}
+function animate(){ctx.clearRect(0,0,canvas.width,canvas.height);fireworks.forEach(f=>{f.update();f.draw();});fireworks=fireworks.filter(f=>!f.done());requestAnimationFrame(animate);}
+animate();
+window.buyClick=function(e){
+    const btn=e.currentTarget;
+    const rect=btn.getBoundingClientRect();
+    fireworks.push(new Firework(rect.left+rect.width/2,rect.top+rect.height/2));
+    btn.classList.add('active');
+    setTimeout(()=>{btn.classList.remove('active');},1500);
+    const popup=document.getElementById('cartPopup');
+    popup.style.opacity=1;
+    setTimeout(()=>{popup.style.opacity=0;},1500);
+}
+window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;});
+}
+</script>
+
+</body>
+</html>
